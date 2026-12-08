@@ -1,6 +1,9 @@
 <template>
   <SwitchGroup>
-    <div class="puik-switch__group">
+    <div
+      ref="groupRef"
+      class="puik-switch__group"
+    >
       <SwitchLabel
         v-if="$slots.default || label"
         class="puik-switch__label puik-switch__label--left"
@@ -40,7 +43,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref, watchEffect } from 'vue';
 import { Switch, SwitchGroup, SwitchLabel } from '@headlessui/vue';
 import { useLocale } from '@prestashopcorp/puik-locale';
 import { type SwitchProps } from './switch';
@@ -77,4 +80,17 @@ const computedAriaLabel = computed(() => {
     return '';
   }
 });
+
+// Headless UI always renders its own aria-describedby on the switch button
+// (empty without a SwitchDescription), so it cannot be bound in the template
+const groupRef = ref<HTMLElement>();
+watchEffect(() => {
+  const button = groupRef.value?.querySelector('[role="switch"]');
+  if (!button) return;
+  if (props.ariaDescribedby) {
+    button.setAttribute('aria-describedby', props.ariaDescribedby);
+  } else {
+    button.removeAttribute('aria-describedby');
+  }
+}, { flush: 'post' });
 </script>

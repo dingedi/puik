@@ -6,6 +6,7 @@ export interface SwitchProps {
   labelRight?: string
   disabled?: boolean
   modelValue?: boolean | string
+  ariaDescribedby?: string
 }
 
 export type SwitchInstance = InstanceType<typeof Switch>;
