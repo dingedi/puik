@@ -42,6 +42,12 @@ const switch_attributes = [
     description: 'Screen reader label (if no visible label is set)'
   },
   {
+    prop: 'ariaDescribedby',
+    type: 'string',
+    default: '',
+    description: 'Id of the element that describes the switch, set on its button'
+  },
+  {
     prop: 'dataTest',
     type: 'string',
     default: '',

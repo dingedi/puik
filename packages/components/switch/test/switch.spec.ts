@@ -77,4 +77,12 @@ describe('Switch tests', () => {
     await findSwitch().trigger('click');
     expect(wrapper.emitted('update:modelValue')?.[1]).toStrictEqual([false]);
   });
+
+  it('should set aria-describedby on the switch button', async () => {
+    factory({ ariaDescribedby: 'switch-help' });
+    await wrapper.vm.$nextTick();
+    expect(findSwitch().attributes('aria-describedby')).toBe('switch-help');
+    await wrapper.setProps({ modelValue: true });
+    expect(findSwitch().attributes('aria-describedby')).toBe('switch-help');
+  });
 });
