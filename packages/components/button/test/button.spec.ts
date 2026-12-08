@@ -131,6 +131,12 @@ describe('Button tests', () => {
     expect(disabledReasonElement.text()).toBe('Button is disabled.');
   });
 
+  it('should keep the disabled reason out of the button name', () => {
+    factory({ disabled: true, disabledReason: 'Button is disabled' });
+    const disabledId = findButton().attributes('aria-describedby')!;
+    expect(wrapper.find(`#${disabledId}`).attributes('aria-hidden')).toBe('true');
+  });
+
   it('should have aria-describedby attribute when disabled', () => {
     factory({ disabled: true });
     expect(findButton().attributes('aria-describedby')).toBeDefined();

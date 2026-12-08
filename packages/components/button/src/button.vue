@@ -57,6 +57,7 @@
       v-if="disabled"
       :id="disabledId"
       class="puik-sr-only"
+      aria-hidden="true"
     >
       {{ disabledReason ?? disabledReasonDefault }}.
     </span>
